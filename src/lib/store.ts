@@ -1,6 +1,6 @@
 import "server-only";
-import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createHash, randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
+import { mkdirSync, readFileSync, renameSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 
 export type ClientUser = {
@@ -62,21 +62,30 @@ function readStore(): StoreData {
 }
 
 function writeStore(data: StoreData): void {
-  mkdirSync(DATA_DIR, { recursive: true });
-  writeFileSync(STORE_PATH, JSON.stringify(data, null, 2), "utf8");
+  mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+  const tmp = `${STORE_PATH}.${randomBytes(4).toString("hex")}.tmp`;
+  writeFileSync(tmp, JSON.stringify(data, null, 2), { encoding: "utf8", mode: 0o600 });
+  renameSync(tmp, STORE_PATH);
 }
 
 export function hashPassword(password: string): string {
   const salt = randomBytes(16).toString("hex");
-  const hash = createHash("sha256").update(`${salt}:${password}`).digest("hex");
-  return `${salt}:${hash}`;
+  const derived = scryptSync(password, salt, 64).toString("hex");
+  return `scrypt:${salt}:${derived}`;
 }
 
 export function verifyPassword(password: string, stored: string): boolean {
+  if (stored.startsWith("scrypt:")) {
+    const [, salt, expectedHex] = stored.split(":");
+    if (!salt || !expectedHex) return false;
+    const actual = scryptSync(password, salt, 64);
+    const expected = Buffer.from(expectedHex, "hex");
+    return actual.length === expected.length && timingSafeEqual(actual, expected);
+  }
   const [salt, expected] = stored.split(":");
   if (!salt || !expected) return false;
   const actual = createHash("sha256").update(`${salt}:${password}`).digest("hex");
-  return actual === expected;
+  return actual.length === expected.length && timingSafeEqual(Buffer.from(actual), Buffer.from(expected));
 }
 
 export function hashToken(token: string): string {

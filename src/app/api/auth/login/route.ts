@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
 import { authenticateUser, createSession } from "@/lib/store";
 import { SESSION_COOKIE } from "@/lib/session";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (!checkRateLimit(`login:${ip}`, 10, 60_000)) {
+    return NextResponse.json({ error: "محاولات كثيرة، يرجى المحاولة بعد دقيقة." }, { status: 429 });
+  }
   const body = (await req.json()) as { email?: string; password?: string };
   const user = authenticateUser(body.email ?? "", body.password ?? "");
   if (!user) {
