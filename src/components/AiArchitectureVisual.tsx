@@ -68,7 +68,7 @@ export function AiArchitectureVisual({ isAr }: { isAr: boolean }) {
         {/* Node 4: Production Delivery */}
         <rect x="745" y="75" width="155" height="110" rx="18" fill="#0071e3" />
         <text x="822" y="115" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">PRODUCTION</text>
-        <text x="822" y="138" textAnchor="middle" fill="#ffffff" opacity="0.88" fontSize="11">Web · Flutter Apps</text>
+        <text x="822" y="138" textAnchor="middle" fill="#ffffff" opacity="0.88" fontSize="11">APIs · Enterprise Systems</text>
         <text x="822" y="158" textAnchor="middle" fill="#ffffff" opacity="0.88" fontSize="11">Autonomous Agents</text>
       </svg>
     </div>

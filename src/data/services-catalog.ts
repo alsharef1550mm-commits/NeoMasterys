@@ -111,17 +111,6 @@ export const NEOMASTERYS_SERVICES: ServiceItem[] = [
     pricingEn: "Priced by advisory scope",
   },
   {
-    id: "flutter-apps",
-    categoryAr: "التطبيقات",
-    categoryEn: "Mobile Apps",
-    titleAr: "تطوير تطبيقات Flutter",
-    titleEn: "Flutter Cross-Platform Mobile Apps",
-    descAr: "تطبيقات جوال سريعة وعصرية لنظامي iOS وAndroid بكود موحّد وتجربة مستخدم سلسة.",
-    descEn: "Fast, modern iOS & Android applications built with Flutter from a unified codebase.",
-    pricingAr: "التسعير حسب حجم العمل",
-    pricingEn: "Priced by project scope",
-  },
-  {
     id: "interactive-menu",
     categoryAr: "الضيافة والخدمات",
     categoryEn: "Hospitality & Services",

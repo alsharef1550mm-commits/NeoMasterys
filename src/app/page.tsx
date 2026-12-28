@@ -21,13 +21,13 @@ export default function HomePage() {
         </span>
         <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
           {isAr
-            ? "نبني أنظمة ذكاء اصطناعي وتطبيقات جاهزة للإنتاج."
-            : "We engineer production-ready AI systems & applications."}
+            ? "تقنيات الذكاء الاصطناعي المتكامل"
+            : "Integrated Artificial Intelligence Technologies"}
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {isAr
-            ? "من نماذج تعلّم الآلة والضبط الدقيق للتعلّم العميق إلى الوكلاء المؤتمتين وتطبيقات Flutter — بتسعير مرن حسب حجم العمل وعقود إلكترونية موثّقة."
-            : "From Machine Learning and Deep Learning fine-tuning to autonomous agents and Flutter apps — priced transparently by project scope with verified digital agreements."}
+            ? "تعلّم الآلة · التعلّم العميق · الوكلاء الذكيون · أتمتة المهام · أنظمة RAG وOCR · البحوث والاستشارات الإدارية والتقنية — حلول إنتاجية مصمّمة حسب حجم العمل وبعقود إلكترونية موثّقة."
+            : "Machine Learning · Deep Learning · Autonomous Agents · Workflow Automation · RAG & OCR Systems · Research & Technical-Management Advisory — production solutions scoped to your workload with verified digital agreements."}
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
@@ -41,7 +41,7 @@ export default function HomePage() {
             href="/services"
             className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-7 py-3.5 text-sm font-semibold text-foreground transition hover:bg-surface-hover"
           >
-            {isAr ? "استعرض جميع الخدمات (12)" : "Explore All 12 Services"}
+            {isAr ? "استعرض جميع الخدمات (11)" : "Explore All 11 Services"}
           </Link>
           <Link
             href="/portal"
