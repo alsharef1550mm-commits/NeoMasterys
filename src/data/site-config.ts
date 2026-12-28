@@ -4,8 +4,10 @@ export interface SocialLink {
 }
 
 export const siteConfig = {
-  email: "hello@neomasterys.com",
-  phone: "+966 00 000 0000",
+  email: "alsharef1550mm@gmail.com",
+  phone: "0582886606",
+  phoneHref: "+966582886606",
+  freelanceDoc: "FL-877464499",
   socials: [
     { label: "LinkedIn", href: "#" },
     { label: "GitHub", href: "#" },

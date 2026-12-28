@@ -42,6 +42,7 @@ export interface Translations {
       servicesHeading: string;
       contactHeading: string;
       socialHeading: string;
+      freelanceDoc: string;
       tagline: string;
     };
   };

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, Mail, Phone } from "lucide-react";
+import { BadgeCheck, ExternalLink, Mail, Phone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/data/translations";
 import { siteConfig } from "@/data/site-config";
@@ -91,7 +91,7 @@ export function Footer() {
             </span>
           </a>
           <a
-            href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+            href={`tel:${siteConfig.phoneHref}`}
             className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <Phone className="h-4 w-4 shrink-0" />
@@ -99,6 +99,13 @@ export function Footer() {
               {siteConfig.phone}
             </span>
           </a>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <BadgeCheck className="h-4 w-4 shrink-0" />
+            <span className="text-start">
+              <span className="text-xs text-muted-foreground">{t.layout.footer.freelanceDoc}:</span>{" "}
+              <span dir="ltr" className="font-mono">{siteConfig.freelanceDoc}</span>
+            </span>
+          </div>
           <div className="flex flex-col gap-2 pt-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               {t.layout.footer.socialHeading}
