@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, FileText, ShieldCheck, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { NEOMASTERYS_SERVICES } from "@/data/services-catalog";
+import { AiArchitectureVisual } from "@/components/AiArchitectureVisual";
 
 export default function HomePage() {
   const { language, dir } = useLanguage();
@@ -48,6 +49,10 @@ export default function HomePage() {
           >
             {isAr ? "بوابة العملاء والعقود" : "Client Portal & Contracts"}
           </Link>
+        </div>
+
+        <div className="mt-14 text-start">
+          <AiArchitectureVisual isAr={isAr} />
         </div>
       </section>
 

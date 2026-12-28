@@ -81,57 +81,49 @@ export function Navbar() {
       </div>
 
       {isOpen && (
-        <button
-          type="button"
-          aria-hidden
-          tabIndex={-1}
-          className="fixed inset-0 z-30 bg-black/50 md:hidden"
-          onClick={() => setIsOpen(false)}
-        />
-      )}
-
-      {/* Inline transform, not Tailwind's rtl:/ltr: translate-x-* utilities:
-          those compile to a var()-based `translate` property that, in this
-          Tailwind v4 setup, does not update when only the variant class
-          swaps (confirmed via computed-style inspection) — the drawer gets
-          stuck off-screen. Deriving the offset from `dir` directly sidesteps
-          the cascade entirely. */}
-      <div
-        id="mobile-menu"
-        style={{ transform: `translateX(${isOpen ? "0" : closedOffset})` }}
-        className="fixed inset-y-0 end-0 z-40 flex w-72 max-w-[80vw] flex-col gap-6 border-s border-border bg-background p-6 shadow-2xl transition-transform duration-300 ease-in-out md:hidden"
-      >
-        <nav className="flex flex-col gap-1 pt-14">
-          {NAV_ITEMS.map((item) => {
-            const active = isActivePath(pathname, item.href);
-            return (
-              <Link
-                key={item.key}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className={cn(
-                  "border-s-2 px-4 py-3 text-sm transition-colors",
-                  active
-                    ? "border-primary font-medium text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {t.nav[item.key]}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="mt-auto flex flex-col gap-3 border-t border-border pt-6">
-          <LanguageToggle className="w-full justify-center" />
-          <Link
-            href="/contact"
-            onClick={() => setIsOpen(false)}
-            className="inline-flex items-center justify-center bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            {t.layout.getInTouch}
-          </Link>
+        <div
+          id="mobile-menu"
+          className="border-t border-border bg-background px-6 pb-6 pt-4 shadow-2xl md:hidden"
+        >
+          <nav className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => {
+              const active = isActivePath(pathname, item.href);
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "rounded-xl px-4 py-3 text-base font-semibold transition-colors",
+                    active
+                      ? "bg-primary/10 text-primary"
+                      : "text-foreground hover:bg-card"
+                  )}
+                >
+                  {t.nav[item.key]}
+                </Link>
+              );
+            })}
+            <Link
+              href="/portal"
+              onClick={() => setIsOpen(false)}
+              className="rounded-xl px-4 py-3 text-base font-semibold text-primary hover:bg-card"
+            >
+              {dir === "rtl" ? "بوابة العملاء والعقود" : "Client Portal"}
+            </Link>
+          </nav>
+          <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
+            <LanguageToggle className="w-full justify-center rounded-full" />
+            <Link
+              href="/register"
+              onClick={() => setIsOpen(false)}
+              className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              {t.layout.getInTouch}
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }
