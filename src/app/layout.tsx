@@ -17,9 +17,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NeoMasterys | نيوماستريز للذكاء الاصطناعي والاستشارات الإدارية",
+  title: "NeoMasterys | نيوماستريز لهندسة الذكاء الاصطناعي والأنظمة المتكاملة",
   description:
-    "حلول الذكاء الاصطناعي، الأتمتة، والاستشارات وهندسة العمليات الإدارية",
+    "بناء وتدريب نماذج الذكاء الاصطناعي، الأتمتة، تطبيقات Flutter، والأنظمة المتكاملة",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

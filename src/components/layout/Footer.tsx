@@ -41,6 +41,21 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/portal" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                بوابة العملاء والعقود
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                سياسة الخصوصية
+              </Link>
+            </li>
+            <li>
+              <Link href="/refund-policy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                سياسة الاسترجاع
+              </Link>
+            </li>
           </ul>
         </div>
 
