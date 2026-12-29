@@ -26,8 +26,8 @@ export default function HomePage() {
         </h1>
         <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {isAr
-            ? "تعلّم الآلة · التعلّم العميق · الوكلاء الذكيون · أتمتة المهام · أنظمة RAG وOCR · البحوث والاستشارات الإدارية والتقنية — حلول إنتاجية مصمّمة حسب حجم العمل وبعقود إلكترونية موثّقة."
-            : "Machine Learning · Deep Learning · Autonomous Agents · Workflow Automation · RAG & OCR Systems · Research & Technical-Management Advisory — production solutions scoped to your workload with verified digital agreements."}
+            ? "تعلّم الآلة · التعلّم العميق · الوكلاء الذكيون · أتمتة المهام · أنظمة RAG وOCR · البحوث والاستشارات الإدارية والتقنية — حلول إنتاجية مصمّمة حسب حجم العمل وبعقود إلكترونية."
+            : "Machine Learning · Deep Learning · Autonomous Agents · Workflow Automation · RAG & OCR Systems · Research & Technical-Management Advisory — production solutions scoped to your workload with digital agreements."}
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
@@ -103,12 +103,12 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-6 py-20 md:px-10">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {isAr ? "آلية العمل التعاقدية الموثّقة" : "Verified Contract & Delivery Flow"}
+            {isAr ? "آلية العمل التعاقدية" : "Contract & Delivery Flow"}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
             {isAr
-              ? "شفافية كاملة من أول تواصل حتى التسليم، مع حفظ حقوق الطرفين بعقد إلكتروني موثّق وسياسة استرجاع واضحة."
-              : "Full transparency from intake to delivery, backed by a verified digital agreement and clear refund policy."}
+              ? "شفافية كاملة من أول تواصل حتى التسليم، مع حفظ حقوق الطرفين بعقد إلكتروني وسياسة استرجاع واضحة."
+              : "Full transparency from intake to delivery, backed by a digital agreement and clear refund policy."}
           </p>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -118,7 +118,7 @@ export default function HomePage() {
               arTitle: "1. تسجيل العميل وتحديد النطاق",
               enTitle: "1. Client Registration & Scoping",
               arDesc: "يسجّل العميل بياناته (الاسم، البريد الإلكتروني، رقم الجوال) ونحدّد نطاق المشروع والسعر الإجمالي حسب حجم العمل.",
-              enDesc: "Client registers verified email & phone; we define deliverables and total scope-based price.",
+              enDesc: "Client registers email & phone; we define deliverables and total scope-based price.",
             },
             {
               icon: CheckCircle2,
