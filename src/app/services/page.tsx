@@ -19,8 +19,8 @@ export default function ServicesPage() {
         </h1>
         <p className="text-base text-muted-foreground">
           {isAr
-            ? "جميع الخدمات تُسعَّر بشفافية حسب حجم العمل ونطاق التسليم، وتُوثَّق بعقد إلكتروني في بوابة العملاء."
-            : "Every service is transparently priced by workload and confirmed through a digital contract in the client portal."}
+            ? "جميع الخدمات تُسعَّر بشفافية حسب حجم العمل ونطاق التسليم، وتُدار في بوابة العملاء."
+            : "Every service is transparently priced by workload and confirmed in the client portal."}
         </p>
       </header>
 

@@ -38,7 +38,7 @@ export default function LoginPage() {
     <section className="mx-auto max-w-md px-6 py-16" dir="rtl">
       <div className="rounded-3xl border border-border bg-card p-8">
         <h1 className="text-2xl font-bold">تسجيل الدخول — بوابة العملاء</h1>
-        <p className="mt-1 text-xs text-muted-foreground">ادخل لاستعراض عقودك والمصادقة عليها ومتابعة الفواتير.</p>
+        <p className="mt-1 text-xs text-muted-foreground">ادخل لاستعراض فواتيرك ومتابعتها.</p>
         {error && <p className="mt-4 rounded-xl bg-error/10 px-3 py-2 text-xs font-semibold text-error">{error}</p>}
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <label className="block space-y-1 text-xs font-semibold">

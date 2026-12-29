@@ -212,11 +212,11 @@ export function createContract(input: {
 export function acceptContract(input: { contractId: string; user: ClientUser; ip: string }): ClientContract {
   const store = readStore();
   const c = store.contracts.find((x) => x.id === input.contractId);
-  if (!c) throw new Error("العقد غير موجود.");
+  if (!c) throw new Error("الاتفاق غير موجود.");
   if (c.clientId !== input.user.id && c.clientEmail !== input.user.email) {
-    throw new Error("غير مصرح لك بالمصادقة على هذا العقد.");
+    throw new Error("غير مصرح لك بالمصادقة على هذا الاتفاق.");
   }
-  if (c.status !== "SENT") throw new Error("تمت معالجة هذا العقد مسبقاً.");
+  if (c.status !== "SENT") throw new Error("تمت معالجة هذا الاتفاق مسبقاً.");
   c.clientId = input.user.id;
   c.clientPhone = c.clientPhone || input.user.phone;
   c.status = "ACCEPTED";
@@ -229,7 +229,7 @@ export function acceptContract(input: { contractId: string; user: ClientUser; ip
 export function markContractPaid(input: { contractId: string; paymentReference: string }): ClientContract {
   const store = readStore();
   const c = store.contracts.find((x) => x.id === input.contractId);
-  if (!c) throw new Error("العقد غير موجود.");
+  if (!c) throw new Error("الاتفاق غير موجود.");
   c.status = "PAID";
   c.paidAt = new Date().toISOString();
   c.paymentReference = input.paymentReference.trim();

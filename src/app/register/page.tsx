@@ -45,7 +45,7 @@ export default function RegisterPage() {
       <div className="rounded-3xl border border-border bg-card p-8">
         <h1 className="text-2xl font-bold">تسجيل عميل جديد</h1>
         <p className="mt-1 text-xs text-muted-foreground">
-          سجّل بريدك الإلكتروني ورقم جوالك لاستلام العقود الإلكترونية والفواتير والمصادقة عليها.
+          سجّل بريدك الإلكتروني ورقم جوالك لاستلام الفواتير ومتابعتها.
         </p>
         {error && <p className="mt-4 rounded-xl bg-error/10 px-3 py-2 text-xs font-semibold text-error">{error}</p>}
         <form onSubmit={onSubmit} className="mt-6 space-y-4">

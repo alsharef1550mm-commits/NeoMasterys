@@ -94,7 +94,7 @@ export const NEOMASTERYS_SERVICES: ServiceItem[] = [
     categoryEn: "OCR & Audit",
     titleAr: "نماذج OCR لأتمتة المراجعة والتدقيق المؤسسي",
     titleEn: "Enterprise OCR for Automated Review & Auditing",
-    descAr: "استخراج البيانات من الفواتير والعقود والمستندات العربية والإنجليزية مع تدقيق آلي يقلّل الأخطاء البشرية.",
+    descAr: "استخراج البيانات من الفواتير والمستندات العربية والإنجليزية مع تدقيق آلي يقلّل الأخطاء البشرية.",
     descEn: "High-accuracy Arabic/English document extraction and automated compliance/audit verification.",
     pricingAr: "التسعير حسب حجم المستندات والعمل",
     pricingEn: "Priced by volume & scope",

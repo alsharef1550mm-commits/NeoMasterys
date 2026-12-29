@@ -26,8 +26,8 @@ export default function HomePage() {
         </h1>
         <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {isAr
-            ? "تعلّم الآلة · التعلّم العميق · الوكلاء الذكيون · أتمتة المهام · أنظمة RAG وOCR · البحوث والاستشارات الإدارية والتقنية — حلول إنتاجية مصمّمة حسب حجم العمل وبعقود إلكترونية."
-            : "Machine Learning · Deep Learning · Autonomous Agents · Workflow Automation · RAG & OCR Systems · Research & Technical-Management Advisory — production solutions scoped to your workload with digital agreements."}
+            ? "تعلّم الآلة · التعلّم العميق · الوكلاء الذكيون · أتمتة المهام · أنظمة RAG وOCR · البحوث والاستشارات الإدارية والتقنية — حلول إنتاجية مصمّمة حسب حجم العمل."
+            : "Machine Learning · Deep Learning · Autonomous Agents · Workflow Automation · RAG & OCR Systems · Research & Technical-Management Advisory — production solutions scoped to your workload."}
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
@@ -47,7 +47,7 @@ export default function HomePage() {
             href="/portal"
             className="inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-primary hover:underline"
           >
-            {isAr ? "بوابة العملاء والعقود" : "Client Portal & Contracts"}
+            {isAr ? "بوابة العملاء" : "Client Portal"}
           </Link>
         </div>
 
@@ -69,7 +69,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="text-sm text-muted-foreground">
-              {isAr ? "التسعير مرن ويُحدَّد بدقة في عقد اتفاق إلكتروني قبل التنفيذ." : "Flexible scope-based pricing confirmed in a digital agreement before execution."}
+              {isAr ? "التسعير مرن ويُحدَّد بدقة في اتفاق إلكتروني قبل التنفيذ." : "Flexible scope-based pricing confirmed in a digital agreement before execution."}
             </p>
           </div>
 
@@ -99,16 +99,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How Contracts & Delivery Work */}
+      {/* How We Work & Deliver */}
       <section className="mx-auto max-w-6xl px-6 py-20 md:px-10">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {isAr ? "آلية العمل التعاقدية" : "Contract & Delivery Flow"}
+            {isAr ? "آلية العمل والتسليم" : "How We Work & Deliver"}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
             {isAr
-              ? "شفافية كاملة من أول تواصل حتى التسليم، مع حفظ حقوق الطرفين بعقد إلكتروني وسياسة استرجاع واضحة."
-              : "Full transparency from intake to delivery, backed by a digital agreement and clear refund policy."}
+              ? "شفافية كاملة من أول تواصل حتى التسليم، مع سياسة استرجاع واضحة."
+              : "Full transparency from intake to delivery, with a clear refund policy."}
           </p>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -122,10 +122,10 @@ export default function HomePage() {
             },
             {
               icon: CheckCircle2,
-              arTitle: "2. إرسال العقد والمصادقة الإلكترونية",
-              enTitle: "2. Digital Contract Approval",
-              arDesc: "يصل العقد مباشرة إلى صفحة العميل متضمناً البنود والسعر الإجمالي، ويُصادق عليه العميل إلكترونياً كإثبات اتفاق.",
-              enDesc: "The contract appears in the client portal with full terms and total price for one-click digital approval.",
+              arTitle: "2. الاتفاق على البنود والموافقة الإلكترونية",
+              enTitle: "2. Agreement & Electronic Sign-off",
+              arDesc: "تصل تفاصيل البنود والسعر الإجمالي إلى صفحة العميل، ويوافق عليها إلكترونياً كإثبات اتفاق.",
+              enDesc: "Full terms and total price appear in the client portal for one-click electronic approval.",
             },
             {
               icon: ShieldCheck,

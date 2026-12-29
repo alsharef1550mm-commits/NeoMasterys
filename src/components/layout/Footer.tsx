@@ -43,7 +43,7 @@ export function Footer() {
             ))}
             <li>
               <Link href="/portal" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                بوابة العملاء والعقود
+                بوابة العملاء
               </Link>
             </li>
             <li>

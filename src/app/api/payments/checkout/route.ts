@@ -21,9 +21,9 @@ export async function POST(req: Request) {
 
   const body = (await req.json()) as { contractId?: string };
   const contract = listContractsForUser(user).find((c) => c.id === body.contractId);
-  if (!contract) return NextResponse.json({ error: "العقد غير موجود." }, { status: 404 });
+  if (!contract) return NextResponse.json({ error: "الاتفاق غير موجود." }, { status: 404 });
   if (contract.status !== "ACCEPTED") {
-    return NextResponse.json({ error: "يجب المصادقة على العقد قبل الدفع." }, { status: 400 });
+    return NextResponse.json({ error: "يجب المصادقة على الاتفاق قبل الدفع." }, { status: 400 });
   }
 
   return NextResponse.json({

@@ -43,7 +43,7 @@ export default function PortalPage() {
   const [clientPhone, setClientPhone] = useState("");
   const [projectTitle, setProjectTitle] = useState("");
   const [scopeSummary, setScopeSummary] = useState("");
-  const [termsText, setTermsText] = useState("التسليم وفق النطاق المتفق عليه\nالدفع حسب المعالم الموضحة\nيُسمح بالاسترجاع في حال عدم الاستفادة بخلاف ما ورد في هذا العقد");
+  const [termsText, setTermsText] = useState("التسليم وفق النطاق المتفق عليه\nالدفع حسب المعالم الموضحة\nيُسمح بالاسترجاع في حال عدم الاستفادة بخلاف ما ورد في هذا الاتفاق");
   const [totalAmountSar, setTotalAmountSar] = useState("5000");
   const [payRefs, setPayRefs] = useState<Record<string, string>>({});
 
@@ -87,10 +87,10 @@ export default function PortalPage() {
     });
     const json = (await res.json()) as { ok?: boolean; error?: string; contract?: Contract };
     if (!res.ok || !json.ok) {
-      setErr(json.error || "تعذّر إنشاء العقد.");
+      setErr(json.error || "تعذّر إنشاء الاتفاق.");
       return;
     }
-    setMsg(`تم إصدار العقد ${json.contract?.contractNumber} وإرساله لصفحة العميل ✓`);
+    setMsg(`تم إصدار الاتفاق ${json.contract?.contractNumber} وإرساله لصفحة العميل ✓`);
     setClientEmail("");
     setClientName("");
     setClientPhone("");
@@ -110,7 +110,7 @@ export default function PortalPage() {
     const json = (await res.json()) as { ok?: boolean; error?: string };
     if (!res.ok || !json.ok) setErr(json.error || "تعذّرت المصادقة.");
     else {
-      setMsg("تمت المصادقة على العقد بنجاح وحُفظ إثبات الاتفاق ✓");
+      setMsg("تمت المصادقة على الاتفاق بنجاح وحُفظ إثبات الاتفاق ✓");
       await load();
     }
   }
@@ -144,8 +144,8 @@ export default function PortalPage() {
     return (
       <section className="mx-auto max-w-lg px-6 py-20 text-center" dir="rtl">
         <div className="rounded-3xl border border-border bg-card p-8 space-y-4">
-          <h1 className="text-2xl font-bold">بوابة العملاء والعقود</h1>
-          <p className="text-sm text-muted-foreground">سجّل الدخول أو أنشئ حساب عميل لاستعراض العقود والمصادقة عليها.</p>
+          <h1 className="text-2xl font-bold">بوابة العملاء</h1>
+          <p className="text-sm text-muted-foreground">سجّل الدخول أو أنشئ حساب عميل لاستعراض فواتيرك ومتابعتها.</p>
           <div className="flex justify-center gap-3">
             <Link href="/login" className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground">تسجيل الدخول</Link>
             <Link href="/register" className="rounded-full border border-border px-6 py-2.5 text-sm font-semibold">حساب جديد</Link>
@@ -159,7 +159,7 @@ export default function PortalPage() {
     <section className="mx-auto max-w-5xl space-y-8 px-6 py-12 md:px-10" dir="rtl">
       <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-border bg-card p-6">
         <div>
-          <p className="text-xs font-semibold text-primary">{user.role === "ADMIN" ? "لوحة الإدارة — العقود والفوترة" : "بوابة العميل"}</p>
+          <p className="text-xs font-semibold text-primary">{user.role === "ADMIN" ? "لوحة الإدارة — الفوترة" : "بوابة العميل"}</p>
           <h1 className="mt-1 text-2xl font-bold">{user.name}</h1>
           <p className="text-xs text-muted-foreground" dir="ltr">{user.email} · {user.phone}</p>
         </div>
@@ -173,7 +173,7 @@ export default function PortalPage() {
 
       {user.role === "ADMIN" && (
         <form onSubmit={onCreateContract} className="space-y-4 rounded-3xl border border-border bg-card p-6">
-          <h2 className="text-lg font-bold">إصدار عقد اتفاق جديد لعميل</h2>
+          <h2 className="text-lg font-bold">إصدار اتفاق جديد لعميل</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             <label className="space-y-1 text-xs font-semibold">
               <span>بريد العميل *</span>
@@ -207,15 +207,15 @@ export default function PortalPage() {
             <textarea value={termsText} onChange={(e) => setTermsText(e.target.value)} rows={4} className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm" />
           </label>
           <button type="submit" className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground cursor-pointer">
-            إصدار وإرسال العقد لصفحة العميل
+            إصدار وإرسال الاتفاق لصفحة العميل
           </button>
         </form>
       )}
 
       <div className="space-y-4">
-        <h2 className="text-lg font-bold">العقود والفواتير ({contracts.length})</h2>
+        <h2 className="text-lg font-bold">الفواتير ({contracts.length})</h2>
         {contracts.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">لا توجد عقود بعد.</p>
+          <p className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">لا توجد فواتير بعد.</p>
         ) : (
           contracts.map((c) => (
             <article key={c.id} className="space-y-4 rounded-3xl border border-border bg-card p-6">
@@ -253,7 +253,7 @@ export default function PortalPage() {
               <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
                 {user.role === "CLIENT" && c.status === "SENT" && (
                   <button type="button" onClick={() => onAccept(c.id)} className="rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground cursor-pointer">
-                    ✓ أوافق وأُصادق على بنود العقد والسعر الإجمالي
+                    ✓ أوافق وأُصادق على بنود الاتفاق والسعر الإجمالي
                   </button>
                 )}
                 {user.role === "ADMIN" && c.status === "ACCEPTED" && (

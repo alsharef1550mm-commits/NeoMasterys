@@ -109,7 +109,7 @@ export function Navbar() {
               onClick={() => setIsOpen(false)}
               className="rounded-xl px-4 py-3 text-base font-semibold text-primary hover:bg-card"
             >
-              {dir === "rtl" ? "بوابة العملاء والعقود" : "Client Portal"}
+              {dir === "rtl" ? "بوابة العملاء" : "Client Portal"}
             </Link>
           </nav>
           <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
